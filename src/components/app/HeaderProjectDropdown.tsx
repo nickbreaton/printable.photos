@@ -28,7 +28,7 @@ export function HeaderProjectDropdown() {
   );
 
   return (
-    <div class="flex items-center gap-2">
+    <div class="flex min-w-0 items-center gap-1.5 pr-1.5 lg:gap-2 lg:pr-0">
       <Dropdown
         options={options()}
         actions={[
@@ -46,6 +46,7 @@ export function HeaderProjectDropdown() {
         variant="secondary"
         activeTransform={false}
         size="icon"
+        class="max-lg:size-11!"
         aria-label="Project settings"
         onClick={() => setSettingsMode("settings")}
       >

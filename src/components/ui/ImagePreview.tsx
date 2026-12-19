@@ -524,7 +524,7 @@ export function ImagePreview(props: {
   // (which sit just outside the crop edge). Sides span the full edge; corners
   // cover the L plus a buffer outward.
   function getHitTargetStyle(handle: CropFrameHandle) {
-    const hitStrokePx = cropFrameConfig.hitStrokePx;
+    const hitStrokePx = window.matchMedia("(pointer: coarse)").matches ? 32 : cropFrameConfig.hitStrokePx;
     const half = hitStrokePx / 2;
     const cornerLen = cropFrameGrabberLength();
     const grabberWidth = `${xPercent(cornerLen)}%`;
@@ -612,11 +612,11 @@ export function ImagePreview(props: {
     <div
       ref={setContainerRef}
       class={[
-        "relative min-h-full max-w-full [dynamic-range-limit:standard] text-foreground",
+        "relative max-w-full w-[min(100cqw,calc(100cqh*var(--image-ratio)))] [dynamic-range-limit:standard] text-foreground",
         ...arrayify(props.class),
       ]}
       style={{
-        "aspect-ratio": props.image.width / props.image.height,
+        "aspect-ratio": "var(--image-ratio)",
       }}
     >
       {/* Image */}

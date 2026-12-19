@@ -40,9 +40,9 @@ export function ProjectSettingsDialog(props: {
   }
 
   return (
-    <Dialog ref={props.ref} class="w-[calc(100vw-2.5rem)] max-w-md" onClose={props.onClose}>
+    <Dialog ref={props.ref} class="w-[calc(100vw-2.5rem)] max-w-md max-sm:p-4!" onClose={props.onClose}>
       <form
-        class="grid gap-6"
+        class="grid min-w-0 gap-4 sm:gap-6"
         onSubmit={(event) => {
           event.preventDefault();
           void saveProjectName();
@@ -51,27 +51,28 @@ export function ProjectSettingsDialog(props: {
         <h2 class="text-xl font-semibold">
           {props.mode === "create" ? "Create project" : "Project settings"}
         </h2>
-        <div class="min-h-24">
+        <div class="min-w-0 sm:min-h-24">
           <FieldLabel>
             Project name
             <Input
+              class="h-11! text-base!"
               value={name()}
               autofocus
               onInput={(event) => setName(event.currentTarget.value)}
             />
           </FieldLabel>
         </div>
-        <div class="flex items-center justify-end gap-3">
-          <Show when={props.mode === "settings"}>
+        <div class="flex items-center justify-end gap-2 sm:gap-3 max-sm:[&>button]:h-11 max-sm:[&>button]:min-w-0">
+          <Show when={props.mode === "settings" && canDeleteProject()}>
             <Button
               type="button"
               variant="secondary"
-              class="mr-auto gap-2"
-              disabled={!canDeleteProject()}
+              class="mr-auto gap-2 max-sm:w-11 max-sm:px-0!"
+              aria-label="Delete project"
               onClick={deleteCurrentProject}
             >
               <Icon icon={Trash2} />
-              Delete project
+              <span class="max-sm:hidden">Delete project</span>
             </Button>
           </Show>
           <Button type="button" variant="secondary" onClick={props.onClose}>

@@ -16,18 +16,18 @@ function App() {
     <Loading>
       <Fonts />
       <WebMcpTools />
-      <header class="px-5 py-3 grid grid-cols-subgrid col-span-2">
-        <span class="font-semibold tracking-tight text-lg flex gap-2 items-center">
+      <header class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-2 px-3 py-2 lg:col-span-2 lg:grid-cols-subgrid lg:px-5 lg:py-3">
+        <span class="font-semibold tracking-tight lg:text-lg flex gap-2 items-center">
           <Icon icon={FileSpreadsheet} class="scale-150" />
           printable.photos
         </span>
-        <div class="flex items-center justify-between gap-3">
+        <div class="contents lg:flex lg:min-w-0 lg:items-center lg:justify-between lg:gap-3">
           <HeaderProjectDropdown />
           <DownloadControls />
         </div>
       </header>
       <Sidebar />
-      <main class="h-full contain-size bg-muted border-l-[1px] border-t-[1px] border-foreground/13 inset-shadow-xs/[3%] ">
+      <main class="row-start-2 h-full contain-size bg-muted lg:col-start-2 lg:border-l border-t border-foreground/13 inset-shadow-xs/[3%] ">
         <Pages />
       </main>
     </Loading>

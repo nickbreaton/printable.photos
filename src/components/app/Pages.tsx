@@ -137,7 +137,8 @@ export function Pages() {
     <>
       <Dialog
         ref={setDialogRef}
-        class="h-[calc(100dvh-2.5rem)] w-[calc(100vw-2.5rem)] max-w-fit grid-rows-[minmax(0,1fr)_auto_auto] gap-0"
+        style={{ "--image-ratio": (selectedImage()?.width ?? 1) / (selectedImage()?.height ?? 1) }}
+        class="h-[calc(100dvh-2.5rem)] w-[calc(100vw-2.5rem)] lg:max-w-[max(24rem,calc(85dvh*var(--image-ratio)+3rem))] max-lg:h-dvh! max-lg:max-h-dvh! max-lg:w-screen! max-lg:max-w-full! max-lg:rounded-none! max-lg:border-0 max-lg:p-4! max-lg:pb-[max(1rem,env(safe-area-inset-bottom))]! grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto_auto] gap-0!"
         onKeyDown={(event) => {
           if (event.key !== "Backspace") return;
 
@@ -156,7 +157,7 @@ export function Pages() {
                 <Show when={crop()}>
                   {(currentCropValue) => (
                     <>
-                      <div class="-mx-2 grid min-h-0 min-w-0 place-items-center overflow-visible p-2">
+                      <div class="-mx-2 grid min-h-0 min-w-0 place-items-center overflow-visible p-2 [container-type:size]">
                         <ImagePreview
                           image={image()}
                           currentCrop={selectedCropRectangle()}
@@ -165,18 +166,19 @@ export function Pages() {
                           onCropDone={saveSelectedCrop}
                         />
                       </div>
-                      <div class="py-4">
+                      <div class="py-3 lg:py-4">
                         <div class="border-t -mt-1" />
                       </div>
-                      <div class="flex items-center justify-end gap-3">
+                      <div class="flex items-center justify-end gap-2 lg:gap-3 max-lg:[&>button]:h-11 max-lg:[&>button]:min-w-0 max-lg:[&>button:not(:first-child)]:flex-1 max-lg:[&>button]:px-2">
                         <Button
                           type="button"
                           variant="secondary"
-                          class="mr-auto gap-2"
+                          size="icon"
+                          aria-label="Delete image"
+                          class="mr-auto max-lg:w-11!"
                           onClick={deleteSelectedImage}
                         >
                           <Icon icon={Trash2} />
-                          Delete
                         </Button>
                         <Button
                           type="button"
@@ -199,16 +201,16 @@ export function Pages() {
       </Dialog>
       <Show when={projectId()} keyed>
         <div
-          class="grid gap-5 justify-center p-8 overflow-y-auto h-full auto-rows-max w-full [scrollbar-gutter:stable]"
+          class="grid gap-5 justify-center p-4 lg:p-8 overflow-y-auto h-full auto-rows-max w-full lg:[scrollbar-gutter:stable]"
           style={{
             "grid-template-columns":
-              bins.length > 1 ? `repeat(auto-fill, ${paper().width}${paper().units})` : "1fr",
+              bins.length > 1 ? `repeat(auto-fill, min(100%, ${paper().width}${paper().units}))` : "1fr",
           }}
         >
           <For each={bins}>
             {(packedBin) => (
               <div
-                class={["relative mx-auto w-full overflow-hidden min-w-3xs", cardSurfaceClass]}
+                class={["relative mx-auto w-full overflow-hidden min-w-0", cardSurfaceClass]}
                 style={{
                   "aspect-ratio": paper().width / paper().height,
                   "max-width": `${paper().width}${paper().units}`,

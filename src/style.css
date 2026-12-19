@@ -147,3 +147,19 @@
     overflow: hidden;
   }
 }
+
+.layout-sheet :is(select, input[type="number"]) {
+  height: 2.75rem;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layout-sheet[open] {
+    transform: translate3d(0, 0, 0);
+    transition: transform 280ms cubic-bezier(0.22, 0.75, 0.25, 1);
+
+    @starting-style {
+      transform: translate3d(0, 100%, 0);
+    }
+  }
+}

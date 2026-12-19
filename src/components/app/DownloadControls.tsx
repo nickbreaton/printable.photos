@@ -1,5 +1,7 @@
 import { action, createOptimistic, snapshot } from "solid-js";
 
+import { Download } from "lucide-static";
+import { Icon } from "../ui/Icon";
 import { Button } from "../ui/Button";
 import { bins, paper, project, projectImages } from "../../state";
 import { runtime } from "../../runtime";
@@ -14,51 +16,60 @@ export function DownloadControls() {
   const [downloading, setDownloading] = createOptimistic(false);
 
   return (
-    <div class="flex items-center gap-2">
-      <span class="mr-2 text-sm font-medium tabular-nums text-foreground/70">
+    <div class="contents lg:flex lg:shrink-0 lg:items-center lg:gap-2">
+      <span class="col-start-2 row-start-1 text-right text-xs lg:mr-2 lg:text-sm font-medium tabular-nums text-foreground/70">
         {bins.length} {pluralize(bins.length, "page", "pages")} / {projectImages.length}{" "}
         {pluralize(projectImages.length, "photo", "photos")}
       </span>
-      <Button
-        type="button"
-        variant="secondary"
-        disabled={downloading()}
-        onClick={action(function* () {
-          setDownloading(true);
-          yield runtime.runPromise(
-            ImageExportService.use((service) =>
-              service.exportImageZip({
-                bins: [...bins],
-                paper: paper(),
-                images: [...snapshot(projectImages)],
-                projectName: project().name,
-              }),
-            ),
-          );
-        })}
-      >
-        Download Photos
-      </Button>
-      <Button
-        type="button"
-        disabled={downloading()}
-        onClick={action(function* () {
-          setDownloading(true);
-          yield runtime.runPromise(
-            PdfExportService.use((service) =>
-              service.exportPDF({
-                bins: [...bins],
-                paper: paper(),
-                images: [...snapshot(projectImages)],
-                projectName: project().name,
-              }),
-            ),
-          );
-        })}
-      >
-        Download PDF
-      </Button>
+      <div class="flex gap-1.5 lg:gap-2">
+        <Button
+          class="max-lg:h-11 max-lg:min-w-0! max-lg:gap-1 max-lg:px-2!"
+          type="button"
+          variant="secondary"
+          disabled={downloading()}
+          onClick={action(function* () {
+            setDownloading(true);
+            yield runtime.runPromise(
+              ImageExportService.use((service) =>
+                service.exportImageZip({
+                  bins: [...bins],
+                  paper: paper(),
+                  images: [...snapshot(projectImages)],
+                  projectName: project().name,
+                }),
+              ),
+            );
+          })}
+        >
+          <Icon icon={Download} class="lg:hidden" />
+          <span>
+            <span class="max-lg:sr-only">Download </span>Photos
+          </span>
+        </Button>
+        <Button
+          class="max-lg:h-11 max-lg:min-w-0! max-lg:gap-1 max-lg:px-2!"
+          type="button"
+          disabled={downloading()}
+          onClick={action(function* () {
+            setDownloading(true);
+            yield runtime.runPromise(
+              PdfExportService.use((service) =>
+                service.exportPDF({
+                  bins: [...bins],
+                  paper: paper(),
+                  images: [...snapshot(projectImages)],
+                  projectName: project().name,
+                }),
+              ),
+            );
+          })}
+        >
+          <Icon icon={Download} class="lg:hidden" />
+          <span>
+            <span class="max-lg:sr-only">Download </span>PDF
+          </span>
+        </Button>
+      </div>
     </div>
   );
 }
-
